@@ -2,6 +2,32 @@ apiVersion: v1
 entries:
   newrelic-prometheus-agent:
   - annotations:
+      configuratorVersion: 2.14.7
+    apiVersion: v2
+    appVersion: v3.15.1
+    created: "2026-12-07T23:28:54.681086167Z"
+    dependencies:
+    - name: common-library
+      repository: https://helm-charts.newrelic.com
+      version: 2.3.5
+    description: A Helm chart to deploy Prometheus with New Relic Prometheus Configurator.
+    digest: 0e25a5495ef522023032e84826775cf9646502ed1931a8b8b45edd6aa786257b
+    keywords:
+    - newrelic
+    - prometheus
+    maintainers:
+    - name: juanjjaramillo
+      url: https://github.com/juanjjaramillo
+    - name: csongnr
+      url: https://github.com/csongnr
+    - name: dbudziwojskiNR
+      url: https://github.com/dbudziwojskiNR
+    name: newrelic-prometheus-agent
+    type: application
+    urls:
+    - https://github.com/newrelic/newrelic-prometheus-configurator/releases/download/newrelic-prometheus-agent-2.14.7/newrelic-prometheus-agent-2.14.7.tgz
+    version: 2.14.7
+  - annotations:
       configuratorVersion: 2.14.6
     apiVersion: v2
     appVersion: v3.15.1
@@ -2759,4 +2785,4 @@ entries:
     urls:
     - https://github.com/newrelic/newrelic-prometheus-configurator/releases/download/newrelic-prometheus-agent-0.0.4/newrelic-prometheus-agent-0.0.4.tgz
     version: 0.0.4
-generated: "2026-11-16T12:03:46.987099104Z"
+generated: "2026-12-07T23:28:54.681415713Z"
