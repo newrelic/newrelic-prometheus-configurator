@@ -23,11 +23,11 @@ import (
 )
 
 // StartRemoteWriteEndpoint start a remote write endpoint with proxy.
-func StartRemoteWriteEndpoint(t *testing.T, appendable storage.Appendable) *httptest.Server {
+func StartRemoteWriteEndpoint(t *testing.T, appendable storage.AppendableV2) *httptest.Server {
 	t.Helper()
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	handler := remote.NewWriteHandler(logger, nil, appendable, []remoteapi.WriteMessageType{remoteapi.WriteV1MessageType}, false, false, false)
+	handler := remote.NewWriteHandler(logger, nil, appendable, []remoteapi.WriteMessageType{remoteapi.WriteV1MessageType}, false, false)
 
 	url := ""
 	remoteWriteServer := httptest.NewTLSServer(handlerWithProxy(t, handler, &url))
