@@ -45,6 +45,9 @@ spec:
       {{- end }}
 
       serviceAccountName: {{ include "newrelic.common.serviceAccount.name" . }}
+      {{- with include "newrelic-prometheus.automountServiceAccountToken" . }}
+      {{ . }}
+      {{- end }}
 
       initContainers:
         - name: configurator
@@ -162,6 +165,9 @@ spec:
               mountPath: /etc/prometheus/config
             - name: prometheus-storage
               mountPath: /etc/prometheus/storage
+            {{- if include "newrelic-prometheus.projectedToken.enabled" . }}
+            {{- include "newrelic-prometheus.projectedToken.volumeMount" . | nindent 12 }}
+            {{- end }}
             {{- with .Values.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -174,6 +180,9 @@ spec:
           emptyDir: {}
         - name: prometheus-storage
           emptyDir: {}
+        {{- if include "newrelic-prometheus.projectedToken.enabled" . }}
+        {{- include "newrelic-prometheus.projectedToken.volume" . | nindent 8 }}
+        {{- end }}
         {{- with .Values.extraVolumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
