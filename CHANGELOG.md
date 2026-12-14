@@ -8,6 +8,13 @@ Unreleased section should follow [Release Toolkit](https://github.com/newrelic/r
 
 ## Unreleased
 
+## v2.14.8 - 2026-12-14
+
+### ⛓️ Dependencies
+- Updated go module directive to v1.27.5
+- Updated go 0.x dependencies to v0.37.4
+- Updated prometheus version
+
 ## v2.14.7 - 2026-12-07
 
 ### ⛓️ Dependencies
