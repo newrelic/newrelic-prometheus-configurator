@@ -8,6 +8,11 @@ Unreleased section should follow [Release Toolkit](https://github.com/newrelic/r
 
 ## Unreleased
 
+## v2.14.9 - 2026-12-21
+
+### ⛓️ Dependencies
+- Updated alpine to v3.25.1
+
 ## v2.14.8 - 2026-12-14
 
 ### ⛓️ Dependencies
