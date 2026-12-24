@@ -119,7 +119,7 @@ func writePromConfig(prometheusConfigPath string, prometheusConfig *configurator
 
 	if prometheusConfigPath == "" {
 		if _, err = os.Stdout.Write(data); err != nil {
-			return fmt.Errorf("could not to stdout: %w", err)
+			return fmt.Errorf("could not write to stdout: %w", err)
 		}
 		return nil
 	}
