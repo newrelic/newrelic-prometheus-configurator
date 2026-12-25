@@ -15,7 +15,7 @@ const (
 	endpointsKind = "endpoints"
 )
 
-var ErrIntegrationFilterConfig = errors.New("neither default or config specified")
+var ErrIntegrationFilterConfig = errors.New("neither default nor config specified")
 
 var (
 	ErrInvalidK8sJobKinds      = errors.New("at least one kind should be set in target_kinds field")
@@ -179,7 +179,7 @@ func (c Config) validate(k8sJob K8sJob) error {
 	return nil
 }
 
-// K8sJob holds the configuration which will parsed to a prometheus scrape job including the
+// K8sJob holds the configuration which will be parsed to a prometheus scrape job including the
 // specific rules needed.
 type K8sJob struct {
 	ScrapeJob         scrapejob.Job     `yaml:",inline"`

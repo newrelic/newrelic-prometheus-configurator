@@ -71,7 +71,7 @@ func endpointsDefaultRelabelConfigs() []promcfg.RelabelConfig {
 			TargetLabel:  "service",
 		},
 		// Following rule picks the node name which is not empty.
-		// If both exists, use the pod_node_name.
+		// If both exist, use the pod_node_name.
 		{
 			SourceLabels: []string{
 				"__meta_kubernetes_endpoint_node_name",
