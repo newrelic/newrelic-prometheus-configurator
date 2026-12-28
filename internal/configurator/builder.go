@@ -16,7 +16,7 @@ const (
 
 var (
 	ErrNoLicenseKeyFound = fmt.Errorf(
-		"licenseKey was not set neither in yaml config or %s environment variable", LicenseKeyEnvKey,
+		"licenseKey was not set in yaml config or %s environment variable", LicenseKeyEnvKey,
 	)
 	ErrInvalidShardingKind = errors.New("the only supported kind of sharding is hash")
 )

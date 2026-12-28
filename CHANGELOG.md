@@ -8,6 +8,9 @@ Unreleased section should follow [Release Toolkit](https://github.com/newrelic/r
 
 ## Unreleased
 
+### bugfix
+- Fix error messages and comment typos @Avicennasis [#665](https://github.com/newrelic/newrelic-prometheus-configurator/pull/665)
+
 ## v2.14.9 - 2026-12-21
 
 ### ⛓️ Dependencies

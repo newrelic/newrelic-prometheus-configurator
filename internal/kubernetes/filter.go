@@ -19,11 +19,11 @@ const (
 	separator = ";"
 )
 
-// This regex checks matches characters not supported inside Prometheus metric labels names.
+// This regex matches characters not supported inside Prometheus metric label names.
 // Copied from https://github.com/prometheus/prometheus/blob/v2.37.0/util/strutil/strconv.go#L41
 var invalidPrometheusLabelCharRegex = regexp.MustCompile(`[^a-zA-Z0-9_]`)
 
-// Filter defines the field needed to provided filtering capabilities to a kubernetes scrape job.
+// Filter defines the fields needed to provide filtering capabilities to a kubernetes scrape job.
 type Filter struct {
 	Annotations map[string]string `yaml:"annotations,omitempty"`
 	Labels      map[string]string `yaml:"labels,omitempty"`
@@ -46,7 +46,7 @@ func (f Filter) Valid() bool {
 
 // build creates a RelabelConfig that will keep only the targets specified in Filter.
 // All conditions are concatenated with 'AND' operation.
-// If no value has been specified for the metadata, it will check that exists.
+// If no value has been specified for the metadata, it will check that it exists.
 func (f Filter) build(metadataSourcePrefix string) promcfg.RelabelConfig {
 	filterCfg := promcfg.RelabelConfig{
 		Separator: separator,
@@ -70,7 +70,7 @@ func addConditions(relabelConfig *promcfg.RelabelConfig, metadata map[string]str
 		sanitizedK8sKey := invalidPrometheusLabelCharRegex.ReplaceAllString(prometheusLabels, "_")
 
 		prefix := metadataPrefix
-		// If no value has specified for metadata we just check it exist using the
+		// If no value has been specified for metadata we just check it exists using the
 		// `__meta_kubernetes_<role>_<annotation/label>present_<annotation/label name>: true
 		if regex == "" {
 			prefix += presentSuffix

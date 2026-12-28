@@ -4,7 +4,7 @@ import (
 	"github.com/newrelic/newrelic-prometheus-configurator/internal/promcfg"
 )
 
-// podRelabelConfigs returns all relabel configs for an Pod job.
+// podRelabelConfigs returns all relabel configs for a Pod job.
 func podRelabelConfigs(job K8sJob) []promcfg.RelabelConfig {
 	rc := []promcfg.RelabelConfig{}
 
